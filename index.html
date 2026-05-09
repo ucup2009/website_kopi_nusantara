@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kopi Nusantara — Informasi & Edukasi</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.jpg">
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <div class="logo"><span class="icon"></span> Kopi Nusantara</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">Tentang</a>
+      <a href="#types">Jenis Kopi</a>
+      <a href="#gallery">Galeri</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-left">
+      <span class="eyebrow">Edukasi & Informasi</span>
+      <h1>Kopi Nusantara — Warisan Rasa dari Berbagai Pulau</h1>
+      <p class="lead">Pelajari jenis, asal, karakter rasa, dan cerita di balik kopi-kopi terbaik nusantara. Cocok untuk pelajar, pecinta kopi, dan penikmat budaya.</p>
+      <div style="display:flex;gap:12px">
+        <a class="cta hero-cta" href="#types">Pelajari Jenis Kopi</a>
+        <a class="cta secondary" href="#about" style="text-decoration:none">Tentang Kami</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card">
+        <img src="b5.jpg" alt="kopi nusantara">
+        <div class="hero-meta">
+          <div>Asal: Indonesia</div>
+          <div>Ragam: Arabika & Robusta</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="about" class="about-wrap">
+    <div class="about-card">
+      <div class="about-img">
+        <img src="logo.jpg" alt="perkebunan kopi">
+      </div>
+      <div class="about-body">
+        <h2>Tentang Kopi Nusantara</h2>
+        <p><strong>Sejarah singkat</strong> — Kopi telah menjadi bagian penting budaya Nusantara sejak rute rempah berkembang. Dari biji yang ditanam di lereng pegunungan hingga ritual penyajian tradisional, kopi Indonesia dikenal karena keragaman cita rasanya.</p>
+        <p><strong>Ciri khas</strong> — Setiap daerah memiliki karakter unik: Arabika Gayo terkenal fruity & floral, Toraja kuat & earthy, Kintamani ringan dan citrusy, sementara Flores menawarkan body cokelat dan nutty.</p>
+        <div class="about-stats">
+          <div class="stat">Terkenal: Arabika & Robusta</div>
+          <div class="stat">Ketinggian: 800–2000 mdpl</div>
+          <div class="stat">Metode: Natural / Washed / Honey</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- jenis -->
+  <section id="types" class="types">
+    <h2>Jenis-Jenis Kopi Nusantara</h2>
+    <p class="sub">Klik gambar untuk melihat penjelasan lengkap tiap jenis kopi</p>
+
+    <div id="typesGrid" class="types-grid"></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="gallery">
+    <h2>Galeri Coffee Culture</h2>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- images injected by JS -->
+    </div>
+  </section>
+
+  <!-- kontak -->
+  <section id="contact" class="contact">
+    <h2>Kontak & Tanya</h2>
+    <p class="sub">Punya pertanyaan tentang kopi? Isi form, kami akan balas secepatnya.</p>
+
+    <div class="contact-wrap">
+      <div class="contact-card contact-form">
+        <form id="contactForm">
+          <input id="name" type="text" placeholder="Nama lengkap" required />
+          <input id="email" type="email" placeholder="Email" required />
+          <textarea id="message" rows="5" placeholder="Tulis pertanyaan atau pesan..." required></textarea>
+          <button type="submit">Kirim Pesan</button>
+        </form>
+      </div>
+
+      <div class="contact-card contact-info">
+        <div class="item">
+          <div class="title">Lokasi</div>
+          <div>Jl. Ende-Bajawa Km-21</div>
+        </div>
+        <div class="item">
+          <div class="title">Email</div>
+          <div>infokopinusantara@gmail.com</div>
+        </div>
+        <div class="item">
+          <div class="title">Telepon</div>
+          <div>+62 81337470942</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Kopi Nusantara — Mempelajari rasa, budaya & cerita di balik biji kopi INDONESIA.
+  </footer>
+
+  <!-- OVERLAYS -->
+  <div id="overlayModal" class="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-left">
+        <img id="modalImg" src="" alt="">
+      </div>
+      <div class="modal-right">
+        <h3 id="modalTitle">Judul</h3>
+        <p id="modalOrigin" class="meta">Asal</p>
+        <p id="modalDesc">Deskripsi panjang</p>
+        <p id="modalTasting" style="margin-top:8px;font-weight:700;color:var(--muted)">Profil Rasa</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" id="modalTags"></div>
+      </div>
+      <div class="modal-close" onclick="closeModal()">✕</div>
+    </div>
+  </div>
+
+  <div id="overlayLightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="foto galeri">
+  </div>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
